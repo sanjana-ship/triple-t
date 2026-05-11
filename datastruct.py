@@ -122,12 +122,33 @@ class LinkedList:
             IndexError if n > length
         """
         # Replace the line below with your code
-        current = self._head
+        
+        # current = self._head
+        # if n == 0:
+        #     self.insert(0, item)
+        # if n == self.length():
+        #     self.
+        if n <0:
+            raise IndexError("n must be be 0 or positive")
         if n == 0:
-            self.insert(0, item)
-        if n == self.length():
-            self.append(-1)
-            
+            node = Node(item) # make new node not par of list
+            node.next = self._head #link new node's next attribute to first node without losing first node
+            self._head = node
+        else:  #n>0
+            # get previous node (at index n-1)
+            prev = self._head
+            while (
+                n>1
+                and prev is not None
+            ):
+                prev = prev.next
+                n-=1
+            if prev is None: # passd tail
+                raise IndexError
+            node = Node(item)
+            temp = prev.next
+            prev.next = node
+            node.next = temp
             
 
     def append(self, item: tuple[int, int]) -> None:
@@ -141,6 +162,10 @@ class LinkedList:
             None
         """
         # Replace the line below with your code
+        current = self._head
+        while current is not None:
+            current = current.next
+        current = item
 
 
     def delete(self, n: int) -> None:
@@ -154,7 +179,12 @@ class LinkedList:
             IndexError if n > length
         """
         # Replace the line below with your code
-        raise NotImplementedError
+        if n < 0:
+            raise IndexError("n must be positibe")
+        if self._head is None:
+            raise IndexError("empty linkedlist")
+        if n == 0: # head deletion
+            self._head = self._head.next
        
     def contains(self, item: tuple[int, int]) -> bool:
         """Checks whether an item is in the linkedlist.
@@ -169,7 +199,7 @@ class LinkedList:
             otherwise False
         """
         # Replace the line below with your code
-        raise NotImplementedError
+        if self._head 
 
 
 if __name__ == "__main__":
