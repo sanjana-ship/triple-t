@@ -25,7 +25,9 @@ class Node:
 
     def __init__(self, data: tuple[int, int]):
         # Replace the line below with your code
-        raise NotImplementedError
+        #raise NotImplementedError
+        self.next = None
+        self.data = data
 
     def __repr__(self) -> str:
         return f'Node({self.get()})'
@@ -40,7 +42,8 @@ class Node:
             tuple[int, int]
         """
         # Replace the line below with your code
-        raise NotImplementedError
+        #raise NotImplementedError
+        print(self.data)
 
 
 class LinkedList:
@@ -76,7 +79,12 @@ class LinkedList:
             length of linkedlist as an integer (zero or positive)
         """
         # Replace the line below with your code
-        raise NotImplementedError
+        count = 0
+        current = self._head
+        while current is not None:
+            count += 1
+            current = current.next
+        return count
 
     def get(self, n: int) -> tuple[int, int]:
         """Returns item at n-th node.
@@ -89,10 +97,16 @@ class LinkedList:
             item
 
         Raises
-            IndexError if n > length
+            IndexError if n >= length
         """
         # Replace the line below with your code
-        raise NotImplementedError
+        current = self.head
+        while n > 0 and current is not None:
+            n -= 1
+            current = current.next
+        if current is None:
+            raise IndexError("n is more than ll length")
+        return current.get()
 
     def insert(self, n: int, item: tuple[int, int]) -> None:
         """Insert item into linkedlist at position n.
@@ -108,7 +122,13 @@ class LinkedList:
             IndexError if n > length
         """
         # Replace the line below with your code
-        raise NotImplementedError
+        current = self._head
+        if n == 0:
+            self.insert(0, item)
+        if n == self.length():
+            self.append(-1)
+            
+            
 
     def append(self, item: tuple[int, int]) -> None:
         """Append item at the end of linkedlist.
@@ -121,7 +141,7 @@ class LinkedList:
             None
         """
         # Replace the line below with your code
-        raise NotImplementedError
+
 
     def delete(self, n: int) -> None:
         """Delete n-th item from linkedlist.
@@ -155,4 +175,6 @@ class LinkedList:
 if __name__ == "__main__":
     # Write any test code here and run it with
     # `python datastruct.py`
+    node = Node("alpha wolf")
+    node.get()
     pass
